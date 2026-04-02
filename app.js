@@ -8,148 +8,64 @@ const PLATFORM_QUESTIONS = {
   anaplan: [
     {
       id: 'process',
-      label: 'What business process are you building in Anaplan?',
-      hint: 'Describe the core planning process this model will support.',
-      placeholder: 'e.g., Sales quota planning and forecasting — field reps enter bottoms-up monthly forecasts, managers adjust, finance consolidates into a company rollup...',
+      label: 'What business process and planning logic are you building?',
+      hint: 'Describe the core planning process, key calculations, and dimensions (e.g. time, geography, product hierarchies).',
+      placeholder: 'e.g., Sales quota planning — bottoms-up monthly forecasts by rep, rolled up by region and business unit. Key calc: attainment % vs quota, top-down allocation by revenue potential. Dimensions: Geography (Country > Region > Territory), Products (Division > SKU), Time (FY > Q > Month).',
       tall: true,
     },
     {
-      id: 'dimensions',
-      label: 'What are the key dimensions and hierarchies needed?',
-      hint: 'List the hierarchical structures that organize your data.',
-      placeholder: 'e.g., Geography (Country > Region > Territory > Rep), Products (Division > Category > SKU), Time (FY > H > Q > Month), Cost Center hierarchy...',
-      tall: false,
-    },
-    {
       id: 'datasources',
-      label: 'What data sources need to feed into Anaplan?',
-      hint: 'Describe where source data lives today and how it gets in.',
-      placeholder: 'e.g., Salesforce CRM opportunity data (daily API sync), SAP ERP actuals (monthly flat file), HR system headcount (weekly export), Excel seed data...',
-      tall: false,
-    },
-    {
-      id: 'calculations',
-      label: 'What key calculations, allocations, or planning logic is required?',
-      hint: 'Describe the business logic and formulas the model must handle.',
-      placeholder: 'e.g., Top-down quota allocation by revenue potential, attainment % vs quota, year-over-year growth calculations, cost driver allocations by headcount...',
-      tall: false,
-    },
-    {
-      id: 'users',
-      label: 'Who will use this model and what are their workflows?',
-      hint: 'Describe user roles and their planning activities.',
-      placeholder: 'e.g., 60 AEs enter monthly forecasts; 12 Regional Managers review and adjust; VP Sales reviews roll-up; Finance locks and publishes. ~75 total users.',
+      label: 'What data sources feed in, and who are the users?',
+      hint: 'List source systems and integration methods, then describe user roles and workflows.',
+      placeholder: 'e.g., Salesforce CRM (daily API sync via CloudWorks), SAP ERP actuals (monthly flat file), HR headcount (weekly export). Users: 60 AEs enter forecasts; 12 Regional Managers adjust; VP Sales reviews roll-up; Finance locks and publishes. ~75 total.',
       tall: false,
     },
   ],
   salesforce: [
     {
-      id: 'clouds',
-      label: 'Which Salesforce Cloud(s) are in scope?',
-      hint: 'Specify which Salesforce products this project involves.',
-      placeholder: 'e.g., Sales Cloud (core CRM), CPQ for quote-to-cash, Experience Cloud for partner portal, native reports and dashboards...',
-      tall: false,
-    },
-    {
       id: 'process',
-      label: 'What is the core business process to be implemented or improved?',
-      hint: 'Describe the end-to-end business process in scope.',
-      placeholder: 'e.g., End-to-end lead-to-close: lead capture from web forms → MQL qualification → opportunity creation → quote generation → contract close → CRM handoff to CS...',
+      label: 'What is the core business process and which Salesforce Clouds are in scope?',
+      hint: 'Describe the end-to-end process and the specific Salesforce products involved.',
+      placeholder: 'e.g., Lead-to-close using Sales Cloud + CPQ: web lead → MQL → opportunity → quote generation → contract close. Custom "Partner" object, separate record types for SMB vs Enterprise, approval workflow for discounts >20%.',
       tall: true,
     },
     {
-      id: 'objects',
-      label: 'What custom objects, fields, or record types will be needed?',
-      hint: 'Describe the data model customizations required.',
-      placeholder: 'e.g., Custom "Partner" object linked to Account, custom fields on Opportunity for deal source and competitive intel, separate record types for SMB vs Enterprise...',
-      tall: false,
-    },
-    {
       id: 'integrations',
-      label: 'What external systems need to integrate with Salesforce?',
-      hint: 'List all systems that need to exchange data.',
-      placeholder: 'e.g., HubSpot → Salesforce lead sync (Zapier), SAP ERP for order fulfilment status, DocuSign for e-signatures, Outreach for sequencing, Snowflake for BI...',
-      tall: false,
-    },
-    {
-      id: 'automation',
-      label: 'What automation, reporting, or analytics requirements exist?',
-      hint: 'Describe automation rules, flows, and reporting needs.',
-      placeholder: 'e.g., Auto lead assignment by territory, approval workflows for discounts >20%, automated stage-progression tasks, exec pipeline dashboard by region and segment...',
+      label: 'What external systems integrate, and what automation or reporting is needed?',
+      hint: 'List integration points and describe automation flows, reporting, and analytics requirements.',
+      placeholder: 'e.g., HubSpot lead sync, SAP ERP for order status, DocuSign for e-signatures. Automation: auto lead assignment by territory, stage-progression tasks. Reporting: exec pipeline dashboard by region/segment, daily activity summary email to managers.',
       tall: false,
     },
   ],
   dashboard: [
     {
       id: 'metrics',
-      label: 'What are the primary metrics and KPIs to display?',
-      hint: 'List the key business metrics this dashboard must surface.',
-      placeholder: 'e.g., Revenue vs target, ARR growth, pipeline coverage ratio, win rate, ACV by segment, churn rate, NRR, sales cycle length, rep attainment distribution...',
+      label: 'What metrics and KPIs must the dashboard show, and who will use it?',
+      hint: 'List the key business metrics and describe the audience and decisions they need to make.',
+      placeholder: 'e.g., Revenue vs target, ARR growth, pipeline coverage, win rate, ACV by segment, churn/NRR. CRO reviews weekly to call the number; RevOps monitors daily for pipeline gaps; Board-level QBR view. Daily refresh by 7am PT, QTD/YTD comparisons vs prior period.',
       tall: true,
     },
     {
-      id: 'audience',
-      label: 'Who are the end users and what decisions will this support?',
-      hint: 'Describe who uses this and how they act on the data.',
-      placeholder: 'e.g., CRO reviews weekly to manage quota attainment and call the number; RevOps monitors daily for pipeline gaps; Board-level view for QBRs...',
-      tall: false,
-    },
-    {
       id: 'datasources',
-      label: 'What are the data sources and how is data currently structured?',
-      hint: 'Describe where data lives and any known quality issues.',
-      placeholder: 'e.g., Salesforce CRM (source of truth for pipeline), Snowflake data warehouse (transformed by dbt), Google Sheets for manual targets, HubSpot marketing data...',
-      tall: false,
-    },
-    {
-      id: 'granularity',
-      label: 'What time granularity and data freshness is needed?',
-      hint: 'Specify refresh frequency and what time periods to show.',
-      placeholder: 'e.g., Daily refresh by 7am PT. Need daily, WTD, MTD, QTD, YTD views. Rolling 13-month trend. Ability to compare vs prior period and vs target...',
-      tall: false,
-    },
-    {
-      id: 'interactivity',
-      label: 'What filtering, drill-down, or interactivity is required?',
-      hint: 'Describe how users need to explore and interact with data.',
-      placeholder: 'e.g., Filter by region, team, rep, segment, and product. Drill from company rollup → region → individual rep. Click-through to source Salesforce records...',
+      label: 'What are the data sources, and what filtering or drill-down is required?',
+      hint: 'Describe where data lives, freshness requirements, and how users need to explore the data.',
+      placeholder: 'e.g., Salesforce CRM (pipeline source of truth), Snowflake/dbt (transformed actuals), Google Sheets (manual targets). Filters: region, team, rep, segment, product. Drill from company → region → rep. Click-through to source SF records.',
       tall: false,
     },
   ],
   general: [
     {
       id: 'currentstate',
-      label: 'What is the current state and key pain points?',
-      hint: 'Describe what exists today and why it is not working.',
-      placeholder: 'e.g., Today we use manual Excel files shared via email. Consolidation takes 3 days, version control is chaotic, data is inconsistent across teams, and leadership has no real-time visibility...',
+      label: 'What is the current state, tech stack, and key pain points?',
+      hint: 'Describe what exists today, the existing tools/systems, and why the current approach is not working.',
+      placeholder: 'e.g., Today: manual Excel files shared by email, 3-day consolidation cycle, inconsistent data across 12 teams. Tech stack: Salesforce CRM, SAP ERP, Snowflake, Google Workspace, Okta for SSO. Pain: no real-time visibility, version chaos, data quality issues.',
       tall: true,
     },
     {
-      id: 'techstack',
-      label: 'What technology stack or tools are currently in use?',
-      hint: 'List the existing tech landscape relevant to this project.',
-      placeholder: 'e.g., Salesforce CRM, SAP ERP, Snowflake data warehouse, Python/SQL for ad-hoc reporting, Google Workspace for collaboration, Okta for SSO...',
-      tall: false,
-    },
-    {
       id: 'users',
-      label: 'Who are the primary end users and what are their skill levels?',
-      hint: 'Describe the user base and their technical capabilities.',
-      placeholder: 'e.g., 200 field sales reps (non-technical, need intuitive UX), 10 RevOps analysts (intermediate technical), 5 IT admins, 3 Finance analysts...',
-      tall: false,
-    },
-    {
-      id: 'technicalreqs',
-      label: 'Are there specific technical requirements or constraints?',
-      hint: 'List non-negotiable technical or architectural requirements.',
-      placeholder: 'e.g., Must be cloud-hosted (AWS preferred), data sovereignty in EU, must support SSO via Okta, API-first for future integrations, $50k/yr budget cap...',
-      tall: false,
-    },
-    {
-      id: 'successvision',
-      label: 'What does success look like at 3 and 12 months post-launch?',
-      hint: 'Paint the picture of what "done and successful" looks like.',
-      placeholder: 'e.g., 3 months: all teams trained, live on system, old process decommissioned. 12 months: 30% reduction in process time, 95%+ data accuracy, zero Excel-based reporting...',
+      label: 'Who are the users, and what does success look like?',
+      hint: 'Describe the user base, skill levels, and the measurable outcomes that define a successful project.',
+      placeholder: 'e.g., 200 field sales reps (non-technical), 10 RevOps analysts, 5 IT admins. Success at 3 months: all teams live, old process decommissioned. At 12 months: cycle time cut from 3 days to 4 hours, 95%+ data accuracy, zero Excel-based reporting.',
       tall: false,
     },
   ],
@@ -506,6 +422,44 @@ function fallbackCopy(text) {
   document.body.removeChild(ta);
   showToast('Copied to clipboard');
 }
+
+// ── Download as .docx ────────────────────────────────────────
+
+$('download-docx-btn').addEventListener('click', () => {
+  if (!state.generatedMarkdown) return;
+
+  const projectName = state.projectContext.name || 'Solution Design Document';
+  const fileName = projectName.replace(/[^a-z0-9]/gi, '_').replace(/_+/g, '_') + '.docx';
+
+  // Convert rendered HTML to a full HTML document for html-docx-js
+  const renderedHtml = marked.parse(state.generatedMarkdown);
+  const fullHtml = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <style>
+        body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #1a1a1a; }
+        h1 { font-size: 20pt; color: #1a1a2e; border-bottom: 2px solid #3b82f6; padding-bottom: 6pt; }
+        h2 { font-size: 15pt; color: #1e3a5f; margin-top: 18pt; }
+        h3 { font-size: 12pt; color: #1e3a5f; }
+        p, li { line-height: 1.5; }
+        table { border-collapse: collapse; width: 100%; margin: 12pt 0; }
+        th, td { border: 1px solid #d1d5db; padding: 6pt 8pt; text-align: left; }
+        th { background-color: #eff6ff; font-weight: bold; }
+        code { background: #f3f4f6; padding: 1pt 4pt; border-radius: 3pt; font-size: 10pt; }
+        pre { background: #f3f4f6; padding: 10pt; border-radius: 4pt; }
+        blockquote { border-left: 3px solid #3b82f6; margin-left: 0; padding-left: 12pt; color: #4b5563; }
+      </style>
+    </head>
+    <body>${renderedHtml}</body>
+    </html>
+  `;
+
+  const blob = htmlDocx.asBlob(fullHtml);
+  saveAs(blob, fileName);
+  showToast('Document downloaded');
+});
 
 // ── Reset ─────────────────────────────────────────────────────
 
