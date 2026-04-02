@@ -1,0 +1,19 @@
+{
+  "name": "solution-design-agent",
+  "version": "1.0.0",
+  "description": "AI-powered solution design document generator for sales ops teams",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.52.0"
+  },
+  "devDependencies": {
+    "vercel": "^39.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
