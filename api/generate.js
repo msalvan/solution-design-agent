@@ -177,6 +177,56 @@ const PLATFORM_ARCH_HEADING = {
   general: '## 4. Technical Architecture & Solution Design',
 };
 
+function buildUserPromptFromConversation(platform, messages) {
+  const platformName = PLATFORM_NAMES[platform] || platform;
+
+  const transcript = messages
+    .map(m => `${m.role === 'user' ? 'Client' : 'Architect'}: ${m.content}`)
+    .join('\n\n');
+
+  return `Generate a comprehensive Solution Design Document based on the following discovery conversation between a client and a solution architect.
+
+Platform: ${platformName}
+
+DISCOVERY CONVERSATION:
+${transcript}
+
+---
+
+Based on this conversation, generate a polished, professional Solution Design Document. Where the conversation doesn't cover a specific area, fill in best-practice recommendations appropriate for ${platformName} and mark them clearly with "**Assumption:**".
+
+# Solution Design Document — ${platformName}
+
+## 1. Executive Summary
+
+## 2. Problem Statement & Current State Analysis
+
+## 3. Proposed Solution Overview
+
+${PLATFORM_ARCH_HEADING[platform]}
+
+## 5. Data Architecture & Integration Points
+
+## 6. Implementation Roadmap
+
+## 7. Team & Resource Requirements
+
+## 8. Success Metrics & KPIs
+
+## 9. Risk Assessment & Mitigation Strategies
+
+## 10. Next Steps & Recommendations
+
+---
+
+Instructions:
+- Be specific and tailored to what was discussed — no generic filler
+- Flag assumptions explicitly with "**Assumption:**" where filling gaps
+- Use Markdown tables for structured data (roadmap phases, risks, metrics)
+- Target 1,800–2,500 words
+- The document should be ready to present to business stakeholders`;
+}
+
 function buildUserPrompt(data) {
   const { platform, projectContext, platformQuestions, requirements } = data;
   const platformName = PLATFORM_NAMES[platform] || platform;
@@ -275,7 +325,9 @@ export default async function handler(req, res) {
       (PLATFORM_SYSTEM_PROMPTS[data.platform] || PLATFORM_SYSTEM_PROMPTS.general) +
       '\n\nFormat your output as a polished, professional Markdown document. Use clear section headings (##), bullet points, numbered lists, and Markdown tables. Every section should be substantive and tailored to the specific project.';
 
-    const userPrompt = buildUserPrompt(data);
+    const userPrompt = data.conversation
+      ? buildUserPromptFromConversation(data.platform, data.conversation)
+      : buildUserPrompt(data);
 
     const stream = client.messages.stream({
       model: 'claude-opus-4-6',

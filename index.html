@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Solution Design Agent</title>
-  <meta name="description" content="Generate professional solution design documents for Anaplan, Salesforce, Dashboard/Unidash, or general implementations." />
+  <meta name="description" content="AI-powered solution design partner for Anaplan, Salesforce, Dashboard, and more." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -15,9 +15,9 @@
 </head>
 <body>
 
-<!-- ── Header ──────────────────────────────────────────────── -->
+<!-- ── Header ─────────────────────────────────────────────── -->
 <header class="header">
-  <div class="header-content">
+  <div class="header-inner">
     <div class="logo">
       <div class="logo-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -25,287 +25,100 @@
           <polyline points="14 2 14 8 20 8"/>
           <line x1="16" y1="13" x2="8" y2="13"/>
           <line x1="16" y1="17" x2="8" y2="17"/>
-          <polyline points="10 9 9 9 8 9"/>
         </svg>
       </div>
       Solution Design Agent
     </div>
-    <div class="header-pill">Powered by Claude AI</div>
+    <div class="header-right">
+      <span class="header-pill">Powered by Claude AI</span>
+      <button class="btn-new-chat" id="new-chat-btn" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        New
+      </button>
+    </div>
   </div>
 </header>
 
-<!-- ── Main ────────────────────────────────────────────────── -->
-<main class="main">
+<!-- ── Workspace ──────────────────────────────────────────── -->
+<div class="workspace">
 
-  <!-- Progress indicator -->
-  <nav class="progress-wrap" id="progress" aria-label="Form progress">
-    <div class="step-pill active" id="sp-1">
-      <div class="circle">1</div>
-      <div class="label">Platform</div>
-    </div>
-    <div class="step-connector" id="sc-1"></div>
-    <div class="step-pill" id="sp-2">
-      <div class="circle">2</div>
-      <div class="label">Context</div>
-    </div>
-    <div class="step-connector" id="sc-2"></div>
-    <div class="step-pill" id="sp-3">
-      <div class="circle">3</div>
-      <div class="label">Details</div>
-    </div>
-    <div class="step-connector" id="sc-3"></div>
-    <div class="step-pill" id="sp-4">
-      <div class="circle">4</div>
-      <div class="label">Review</div>
-    </div>
-  </nav>
+  <!-- Chat Pane -->
+  <div class="chat-pane">
+    <div class="messages" id="messages"></div>
 
-  <!-- ── Step 1: Platform ──────────────────────────────────── -->
-  <section class="step-panel active" id="step-1">
-    <div class="panel-header">
-      <h2>Select your platform</h2>
-      <p>Choose the technology platform for this solution design.</p>
-    </div>
-
-    <div class="platform-grid">
-
-      <div class="platform-card" data-platform="anaplan" tabindex="0" role="button" aria-pressed="false">
-        <div class="p-check">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        </div>
-        <div class="p-icon icon-blue">📊</div>
-        <div class="p-name">Anaplan</div>
-        <div class="p-desc">Connected planning platform for financial, sales, workforce, and supply chain planning models.</div>
-      </div>
-
-      <div class="platform-card" data-platform="salesforce" tabindex="0" role="button" aria-pressed="false">
-        <div class="p-check">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        </div>
-        <div class="p-icon icon-violet">☁️</div>
-        <div class="p-name">Salesforce</div>
-        <div class="p-desc">CRM platform including Sales Cloud, Service Cloud, Marketing Cloud, CPQ, and Revenue Cloud.</div>
-      </div>
-
-      <div class="platform-card" data-platform="dashboard" tabindex="0" role="button" aria-pressed="false">
-        <div class="p-check">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        </div>
-        <div class="p-icon icon-cyan">📈</div>
-        <div class="p-name">Dashboard / Unidash</div>
-        <div class="p-desc">Business intelligence dashboards, executive reporting, and data visualization solutions.</div>
-      </div>
-
-      <div class="platform-card" data-platform="general" tabindex="0" role="button" aria-pressed="false">
-        <div class="p-check">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        </div>
-        <div class="p-icon icon-slate">⚙️</div>
-        <div class="p-name">General</div>
-        <div class="p-desc">Platform-agnostic solution design for custom implementations and digital transformation projects.</div>
-      </div>
-
-    </div>
-
-    <div class="actions">
-      <div></div>
-      <div class="actions-right">
-        <button class="btn btn-primary" id="next-1" disabled>
-          Continue
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    <div class="chat-input-area" id="chat-input-area" style="display:none">
+      <div class="input-row">
+        <textarea
+          class="chat-input"
+          id="chat-input"
+          placeholder="Describe your project or answer the question above…"
+          rows="1"
+        ></textarea>
+        <button class="send-btn" id="send-btn" disabled aria-label="Send">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
         </button>
       </div>
     </div>
-  </section>
-
-  <!-- ── Step 2: Business Context ─────────────────────────── -->
-  <section class="step-panel" id="step-2">
-    <div class="panel-header">
-      <h2>Business context</h2>
-      <p>Tell us about the project and the problem you're solving.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-title">Project Overview</div>
-
-      <div class="field">
-        <label for="proj-name">Project name</label>
-        <input type="text" id="proj-name" placeholder="e.g., Q3 Sales Planning Model, Global CRM Rollout..." maxlength="120" />
-      </div>
-
-      <div class="field">
-        <label for="proj-problem">What business problem are you solving?</label>
-        <div class="field-hint">Describe the pain points, inefficiencies, or gaps driving this project.</div>
-        <textarea id="proj-problem" class="tall" placeholder="e.g., Our sales forecasting process relies on disconnected Excel spreadsheets owned by 12 regional teams. Consolidation takes 3 days each month, the data is inconsistent, and finance has no real-time visibility into pipeline..."></textarea>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">Stakeholders & Goals</div>
-
-      <div class="field">
-        <label for="proj-stakeholders">Who are the key stakeholders?</label>
-        <div class="field-hint">List the business owners, sponsors, and impacted teams.</div>
-        <textarea id="proj-stakeholders" placeholder="e.g., VP of Sales Operations (project sponsor), CFO (executive sponsor), 8 Regional Sales Directors, 60 Account Executives, Finance FP&A team..."></textarea>
-      </div>
-
-      <div class="field">
-        <label for="proj-goals">What are the key business goals and objectives?</label>
-        <div class="field-hint">What does success look like for this project?</div>
-        <textarea id="proj-goals" placeholder="e.g., Reduce forecast cycle time from 3 days to same-day, improve forecast accuracy to ≥85%, enable real-time pipeline visibility for leadership, replace all manual Excel processes by Q2..."></textarea>
-      </div>
-    </div>
-
-    <div class="actions">
-      <button class="btn btn-ghost" id="back-2">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        Back
-      </button>
-      <div class="actions-right">
-        <button class="btn btn-primary" id="next-2">
-          Continue
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Step 3: Platform Details ─────────────────────────── -->
-  <section class="step-panel" id="step-3">
-    <div class="panel-header">
-      <h2 id="step3-title">Platform details</h2>
-      <p>Answer the questions below to help us generate a tailored document.</p>
-    </div>
-
-    <div id="platform-questions">
-      <!-- Injected by JS -->
-    </div>
-
-    <div class="actions">
-      <button class="btn btn-ghost" id="back-3">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        Back
-      </button>
-      <div class="actions-right">
-        <button class="btn btn-primary" id="next-3">
-          Continue
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Step 4: Requirements + Review ────────────────────── -->
-  <section class="step-panel" id="step-4">
-    <div class="panel-header">
-      <h2>Requirements &amp; review</h2>
-      <p>Add final details, review your inputs, then generate the document.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-title">Project Requirements</div>
-
-      <div class="field">
-        <label for="req-timeline">Timeline &amp; milestones</label>
-        <input type="text" id="req-timeline" placeholder="e.g., Phase 1 MVP by June 30, full rollout by Q4 2025..." maxlength="200" />
-      </div>
-
-      <div class="field">
-        <label for="req-budget">Budget considerations</label>
-        <input type="text" id="req-budget" placeholder="e.g., ~$150k implementation budget, $40k/yr licensing, internal FTEs available..." maxlength="200" />
-      </div>
-
-      <div class="field">
-        <label for="req-constraints">Technical or business constraints</label>
-        <textarea id="req-constraints" placeholder="e.g., Must integrate with existing SAP ERP, data must remain in AWS US-East, must support SSO via Okta, 2-person RevOps team to maintain post-launch..."></textarea>
-      </div>
-
-      <div class="field">
-        <label for="req-metrics">How will you measure success?</label>
-        <div class="field-hint">Define the KPIs or outcomes that will confirm this project delivered value.</div>
-        <textarea id="req-metrics" placeholder="e.g., Forecast cycle time reduced from 3 days to 4 hours, forecast accuracy ≥85%, 95% adoption within 60 days of go-live, NPS from users ≥7/10..."></textarea>
-      </div>
-
-      <div class="field">
-        <label for="req-notes">Additional notes or context</label>
-        <input type="text" id="req-notes" placeholder="Any other context the architect should know..." maxlength="300" />
-      </div>
-    </div>
-
-    <!-- Review summary -->
-    <div id="review-summary">
-      <!-- Injected by JS -->
-    </div>
-
-    <!-- Generate CTA -->
-    <div class="generate-cta">
-      <div class="cta-text">
-        <h3>Ready to generate your document</h3>
-        <p>Claude will analyse your inputs and produce a tailored solution design document using expert knowledge of your platform.</p>
-      </div>
-      <button class="btn-generate" id="generate-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-        </svg>
-        Generate Document
-      </button>
-    </div>
-
-    <div class="actions">
-      <button class="btn btn-ghost" id="back-4">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        Back
-      </button>
-    </div>
-  </section>
-
-  <!-- ── Output ─────────────────────────────────────────────── -->
-  <section class="step-panel" id="step-output">
-    <div class="output-bar">
-      <h2>Solution Design Document</h2>
-      <div class="output-btns">
-        <button class="btn btn-outline" id="copy-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          Copy Markdown
-        </button>
-        <button class="btn btn-outline" id="copy-text-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          Copy Text
-        </button>
-        <button class="btn btn-outline" id="download-docx-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download .docx
-        </button>
-        <button class="btn btn-ghost reset-btn" id="reset-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.27"/></svg>
-          Start over
-        </button>
-      </div>
-    </div>
-
-    <div id="error-banner" style="display:none;"></div>
-
-    <div class="doc-surface">
-      <div id="doc-output" class="md"></div>
-    </div>
-  </section>
-
-</main>
-
-<!-- ── Loading overlay ─────────────────────────────────────── -->
-<div class="loading-overlay" id="loading-overlay" aria-hidden="true">
-  <div class="loading-card">
-    <div class="spinner"></div>
-    <h3>Generating your document…</h3>
-    <p>Claude is analysing your inputs and crafting a tailored solution design. This usually takes 20–40 seconds.</p>
-    <div class="loading-bar"><div class="loading-fill"></div></div>
   </div>
+
+  <!-- Divider -->
+  <div class="pane-divider"></div>
+
+  <!-- Document Pane -->
+  <div class="doc-pane">
+    <div class="doc-header">
+      <div class="doc-header-left">
+        <svg class="doc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+        <span class="doc-title">Solution Design Document</span>
+        <span class="doc-status" id="doc-status"></span>
+      </div>
+      <button class="btn-export" id="export-docx-btn" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Export to Word
+      </button>
+    </div>
+
+    <div class="doc-body">
+      <div class="doc-placeholder" id="doc-placeholder">
+        <div class="placeholder-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+        </div>
+        <h3>Your document builds here</h3>
+        <p>As you describe your project, a solution design document will appear and update in real time.</p>
+      </div>
+      <div class="doc-content md" id="doc-content"></div>
+    </div>
+  </div>
+
 </div>
 
-<!-- ── Toast ───────────────────────────────────────────────── -->
+<!-- Toast -->
 <div class="toast" id="toast" role="status" aria-live="polite">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-  <span id="toast-msg">Copied!</span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="20 6 9 17 4 12"/>
+  </svg>
+  <span id="toast-msg">Done</span>
 </div>
 
 <script src="app.js"></script>
